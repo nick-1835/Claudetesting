@@ -119,3 +119,61 @@ export function shuffle(arr) {
   }
   return arr;
 }
+
+// ---------- Sound effects (tiny synthesized beeps, no audio files) ----------
+
+const MUTE_KEY = 'pixel-arcade:muted';
+let audio = null;
+
+export function isMuted() {
+  try { return localStorage.getItem(MUTE_KEY) === '1'; } catch { return false; }
+}
+
+export function setMuted(on) {
+  try { localStorage.setItem(MUTE_KEY, on ? '1' : '0'); } catch { /* ignore */ }
+}
+
+/**
+ * Play a short tone. `slide` bends the pitch by that many Hz over the duration.
+ * Browsers only allow sound after a tap/click, so call it from game input or later.
+ */
+export function beep(freq = 440, dur = 0.08, { type = 'square', vol = 0.05, slide = 0, delay = 0 } = {}) {
+  if (isMuted()) return;
+  try {
+    audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+    if (audio.state === 'suspended') audio.resume();
+    const t = audio.currentTime + delay;
+    const osc = audio.createOscillator();
+    const gain = audio.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, t);
+    if (slide) osc.frequency.exponentialRampToValueAtTime(Math.max(30, freq + slide), t + dur);
+    gain.gain.setValueAtTime(vol, t);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    osc.connect(gain).connect(audio.destination);
+    osc.start(t);
+    osc.stop(t + dur + 0.02);
+  } catch {
+    /* audio unavailable */
+  }
+}
+
+/** A white-noise burst, for explosions and thuds. */
+export function noise(dur = 0.2, vol = 0.08) {
+  if (isMuted()) return;
+  try {
+    audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+    const len = Math.floor(audio.sampleRate * dur);
+    const buf = audio.createBuffer(1, len, audio.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / len);
+    const src = audio.createBufferSource();
+    const gain = audio.createGain();
+    gain.gain.value = vol;
+    src.buffer = buf;
+    src.connect(gain).connect(audio.destination);
+    src.start();
+  } catch {
+    /* audio unavailable */
+  }
+}

@@ -1,14 +1,19 @@
 // Arcade shell: lobby + hash router that mounts one game at a time.
 import { getBest, submitScore } from './scores.js';
+import { isMuted, setMuted } from './engine.js';
 import snake from './games/snake.js';
 import pong from './games/pong.js';
 import breakout from './games/breakout.js';
 import memory from './games/memory.js';
 import tictactoe from './games/tictactoe.js';
 import dungeon from './games/dungeon/index.js';
+import blaster from './games/blaster.js';
+import stacker from './games/stacker.js';
+import firefly from './games/firefly.js';
+import moles from './games/moles.js';
 
 // To add a game: create a module in js/games/ and add it to this list.
-const GAMES = [dungeon, snake, pong, breakout, memory, tictactoe];
+const GAMES = [blaster, stacker, firefly, moles, snake, breakout, pong, memory, tictactoe, dungeon];
 
 const app = document.getElementById('app');
 const nav = document.getElementById('nav');
@@ -37,7 +42,7 @@ function renderLobby() {
         el('span', { class: 'icon' }, g.icon),
         el('h2', {}, g.title),
         el('p', {}, g.description),
-        el('span', { class: 'best' }, best === null ? 'No record yet' : `Best ${g.scoreLabel || 'score'}: ${best}`),
+        el('span', { class: 'best' }, best === null ? 'Not played yet' : `Best: ${best}`),
       ),
     );
   }
@@ -54,7 +59,11 @@ function renderLobby() {
 
 function renderGame(game) {
   document.title = `${game.title} · Pixel Arcade`;
-  nav.replaceChildren(el('a', { href: '#/' }, '← All games'));
+  const mute = el('button', { class: 'mute', 'aria-label': 'Sound on/off' });
+  const showMute = () => { mute.textContent = isMuted() ? '🔇' : '🔊'; };
+  mute.addEventListener('click', () => { setMuted(!isMuted()); showMute(); });
+  showMute();
+  nav.replaceChildren(mute, el('a', { href: '#/' }, '← All games'));
 
   const stats = el('div', { class: 'stats' });
   const statEls = {};

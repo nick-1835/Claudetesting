@@ -74,6 +74,14 @@ button { font: inherit; touch-action: manipulation; }
   font-size: 0.95rem;
 }
 #nav a:hover { color: var(--text); }
+#nav { display: flex; align-items: center; gap: 4px; }
+#nav .mute {
+  background: none;
+  border: 0;
+  font-size: 1.1rem;
+  padding: 6px 8px;
+  cursor: pointer;
+}
 
 main {
   flex: 1;
@@ -132,11 +140,12 @@ main {
   main { padding: 12px; }
   .hero p { display: none; }
   .hero h1 { margin-bottom: 12px; }
-  .grid { grid-template-columns: 1fr 1fr; gap: 10px; }
-  .card { padding: 14px 12px; align-items: center; text-align: center; }
+  .grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .card { padding: 12px 4px 10px; align-items: center; text-align: center; gap: 4px; }
   .card p { display: none; }
-  .card .icon { font-size: 2.4rem; }
-  .card h2 { font-size: 1rem; }
+  .card .icon { font-size: 2.1rem; }
+  .card h2 { font-size: 0.82rem; }
+  .card .best { font-size: 0.66rem; }
 }
 
 /* ---------- Game page ---------- */
