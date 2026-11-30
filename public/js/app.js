@@ -1,6 +1,6 @@
 // Arcade shell: lobby + hash router that mounts one game at a time.
 import { getBest, submitScore } from './scores.js';
-import { isMuted, setMuted } from './engine.js';
+import { isMuted, setMuted, beep } from './engine.js';
 import snake from './games/snake.js';
 import pong from './games/pong.js';
 import breakout from './games/breakout.js';
@@ -112,6 +112,33 @@ function renderGame(game) {
       overlay.querySelector('button').focus();
     },
     hideOverlay() { overlay.hidden = true; },
+    getBest() { return getBest(game.id); },
+    /**
+     * Standard game-over screen: saves the score, shows it big, and either
+     * celebrates a new best or shows how close you came to it.
+     */
+    gameOver({ title = 'Game over', score, label = 'Score', note = '', button = 'Play again', onClick }) {
+      const prev = getBest(game.id);
+      const isBest = api.submitScore(score);
+      let line = '';
+      if (isBest && prev !== null) line = `🏆 New best! (old best: ${prev})`;
+      else if (isBest) line = '🏆 First score on the board!';
+      else if (prev !== null) {
+        const gap = Math.abs(prev - score);
+        line = gap === 0 ? `Tied your best: ${prev}!` : `Best: ${prev} · ${gap} away from beating it`;
+      }
+      overlay.replaceChildren(
+        el('h2', {}, title),
+        el('div', { class: 'go-score' }, el('small', {}, label), String(score)),
+        line ? el('p', { class: isBest ? 'go-best new' : 'go-best' }, line) : '',
+        note ? el('p', {}, note) : '',
+        el('button', { class: 'btn', onclick: () => { api.hideOverlay(); onClick && onClick(); } }, button),
+      );
+      overlay.hidden = false;
+      overlay.querySelector('button').focus();
+      if (isBest && prev !== null) [523, 659, 784, 1047].forEach((f, i) => beep(f, 0.14, { type: 'triangle', delay: i * 0.09 }));
+      return isBest;
+    },
   };
 
   const gameRoot = el('div');

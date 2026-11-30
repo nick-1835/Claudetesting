@@ -7,13 +7,13 @@ A small web app that hosts simple browser games. Plain HTML, CSS and JavaScript 
 | Game | Controls |
 | --- | --- |
 | 🗡️ Dungeon Delve (work in progress) | Joystick + A (attack) / B (jump / use) on touch; A/D move, J attack, K/Space jump/use, E use, Esc pause |
-| 🚀 Star Blaster | Drag to fly (fires automatically); arrows/WASD on keyboard |
+| 🚀 Star Blaster (waves + a boss every 5th wave) | Drag anywhere to fly (fires automatically); arrows/WASD on keyboard |
 | 🏗️ Stacker | Tap / Space to drop the block |
 | ✨ Firefly Cave | Tap / Space to flutter |
 | 🔨 Mole Bop | Tap moles; Q W E / A S D / Z X C on keyboard |
 | 🐍 Snake | Arrow keys / WASD or swipe, Space to pause |
-| 🏓 Pong (vs CPU, first to 7) | W/S or ↑/↓, or drag on the court |
-| 🧱 Brick Breaker | ←/→, A/D, mouse or touch; Space to launch |
+| 🏓 Pong Ladder (beat the CPU to face a faster one) | Drag up/down anywhere on screen; W/S or ↑/↓; mouse |
+| 🧱 Brick Breaker (7 levels, power-ups, combos) | Drag left/right anywhere, tap to launch; ←/→ + Space; mouse |
 | 🃏 Memory Match | Click / tap cards |
 | ❌ Tic-Tac-Toe (Easy CPU, Hard CPU, 2 players) | Click / tap squares |
 

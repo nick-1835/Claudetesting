@@ -132,13 +132,7 @@ export default {
 
     function gameOver(won = false) {
       state = 'over';
-      const best = api.submitScore(score);
-      api.showOverlay({
-        title: won ? 'You filled the board!' : 'Game over',
-        text: `Score: ${score}${best ? ' — new best!' : ''}`,
-        button: 'Play again',
-        onClick: start,
-      });
+      api.gameOver({ title: won ? 'You filled the board!' : 'Game over', score, onClick: start });
     }
 
     const keys = trackKeys((key) => {

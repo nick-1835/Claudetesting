@@ -178,15 +178,9 @@ export default {
 
     function gameOver() {
       state = 'over';
-      const best = api.submitScore(score);
       setTimeout(() => {
         if (state !== 'over') return;
-        api.showOverlay({
-          title: 'Tower toppled!',
-          text: `Height: ${score}${best ? ' — new best!' : ''}`,
-          button: 'Build again',
-          onClick: start,
-        });
+        api.gameOver({ title: 'Tower toppled!', score, label: 'Height', button: 'Build again', onClick: start });
       }, 700);
     }
 

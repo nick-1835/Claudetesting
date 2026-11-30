@@ -52,15 +52,9 @@ export default {
       shake = 0.35;
       noise(0.3, 0.08);
       beep(220, 0.4, { type: 'sawtooth', vol: 0.04, slide: -160 });
-      const best = api.submitScore(score);
       setTimeout(() => {
         if (state !== 'over') return;
-        api.showOverlay({
-          title: 'Bonk!',
-          text: `Score: ${score}${best ? ' — new best!' : ''}`,
-          button: 'Fly again',
-          onClick: start,
-        });
+        api.gameOver({ title: 'Bonk!', score, button: 'Fly again', onClick: start });
       }, 800);
     }
 

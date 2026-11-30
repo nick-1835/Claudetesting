@@ -229,10 +229,9 @@ export default {
     function finish() {
       state = 'over';
       for (const h of holes) h.kind = null;
-      const best = api.submitScore(score);
       beep(784, 0.1, { type: 'triangle' });
       beep(523, 0.2, { type: 'triangle', delay: 0.1 });
-      api.showOverlay({ title: "Time's up!", text: `Score: ${score}${best ? ' — new best!' : ''}`, button: 'Play again', onClick: start });
+      api.gameOver({ title: "Time's up!", score, onClick: start });
     }
 
     const keys = trackKeys((key) => {

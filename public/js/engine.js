@@ -177,3 +177,41 @@ export function noise(dur = 0.2, vol = 0.08) {
     /* audio unavailable */
   }
 }
+
+/**
+ * Drag anywhere on the screen (not just on the game canvas), so your thumb
+ * never has to cover the action. Calls handler({ type, dx, dy, x, y, pointerType })
+ * with type 'start' | 'move' | 'end'; dx/dy are screen pixels since the last event.
+ * Taps on buttons, links and open overlays are ignored.
+ */
+export function dragAnywhere(handler) {
+  let id = null, lx = 0, ly = 0;
+  const skip = (e) => e.target.closest && e.target.closest('button, a, .overlay:not([hidden]), .topbar');
+  const down = (e) => {
+    if (id !== null || skip(e)) return;
+    id = e.pointerId;
+    lx = e.clientX; ly = e.clientY;
+    handler({ type: 'start', dx: 0, dy: 0, x: lx, y: ly, pointerType: e.pointerType, target: e.target });
+  };
+  const move = (e) => {
+    if (e.pointerId !== id) return;
+    const dx = e.clientX - lx, dy = e.clientY - ly;
+    lx = e.clientX; ly = e.clientY;
+    handler({ type: 'move', dx, dy, x: lx, y: ly, pointerType: e.pointerType, target: e.target });
+  };
+  const up = (e) => {
+    if (e.pointerId !== id) return;
+    id = null;
+    handler({ type: 'end', dx: 0, dy: 0, x: e.clientX, y: e.clientY, pointerType: e.pointerType, target: e.target });
+  };
+  window.addEventListener('pointerdown', down);
+  window.addEventListener('pointermove', move);
+  window.addEventListener('pointerup', up);
+  window.addEventListener('pointercancel', up);
+  return () => {
+    window.removeEventListener('pointerdown', down);
+    window.removeEventListener('pointermove', move);
+    window.removeEventListener('pointerup', up);
+    window.removeEventListener('pointercancel', up);
+  };
+}
