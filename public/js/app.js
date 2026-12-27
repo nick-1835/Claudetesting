@@ -11,9 +11,10 @@ import blaster from './games/blaster.js';
 import stacker from './games/stacker.js';
 import firefly from './games/firefly.js';
 import moles from './games/moles.js';
+import rarefind from './games/rarefind.js';
 
 // To add a game: create a module in js/games/ and add it to this list.
-const GAMES = [blaster, stacker, firefly, moles, snake, breakout, pong, memory, tictactoe, dungeon];
+const GAMES = [rarefind, blaster, stacker, firefly, moles, snake, breakout, pong, memory, tictactoe, dungeon];
 
 const app = document.getElementById('app');
 const nav = document.getElementById('nav');
@@ -188,7 +189,7 @@ document.addEventListener('gesturestart', noDefault);
 document.addEventListener('gesturechange', noDefault);
 document.addEventListener('dblclick', noDefault);
 document.addEventListener('touchmove', (e) => {
-  if (e.touches.length > 1 || !e.target.closest('.lobby')) e.preventDefault();
+  if (e.touches.length > 1 || !e.target.closest('.lobby, .scroll-y')) e.preventDefault();
 }, { passive: false });
 document.addEventListener('contextmenu', (e) => {
   if (e.target.closest('.game-page')) e.preventDefault();
