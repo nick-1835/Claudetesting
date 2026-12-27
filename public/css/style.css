@@ -802,3 +802,9 @@ body.immersive { background: #05030a; }
 .rf-row .rf-q { color: var(--muted); }
 .rf-row .rf-a { font-weight: 600; text-transform: capitalize; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .rf-row .rf-pts { text-align: right; font-variant-numeric: tabular-nums; }
+.rf-tries { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; min-height: 0; font-size: 0.85rem; }
+.rf-tries:empty { display: none; }
+.rf-tries-label { color: #ff8a7e; font-weight: 600; width: 100%; text-align: center; }
+.rf-miss { background: var(--panel-2); color: var(--muted); padding: 2px 8px; border-radius: 99px; }
+.rf-input.shake { animation: rf-shake 0.35s; border-color: #ff6b5e; }
+@keyframes rf-shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }

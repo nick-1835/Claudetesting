@@ -131,7 +131,7 @@ export default {
   title: 'Rare Find',
   icon: '💎',
   description: 'Name the rarest answer you can. Common answers barely scratch the dirt — deep cuts strike gold.',
-  help: 'Type an answer to each prompt before the timer runs out. Any valid answer counts, but <b>rarer answers dig deeper and score more</b>. One Diamond answer is hidden in every prompt.',
+  help: 'Type an answer to each prompt before the timer runs out. If it isn\'t on the list, just try another. Any valid answer counts, but <b>rarer answers dig deeper and score more</b>. One Diamond answer is hidden in every prompt.',
 
   mount(root, api) {
     // Keep the game at the top of the screen so the phone keyboard doesn't cover it.
@@ -232,15 +232,30 @@ export default {
       const fill = el('i');
       bar.append(fill);
       const secs = el('div', 'rf-secs');
+      const tries = el('div', 'rf-tries');
+      const misses = [];
       card.replaceChildren(
         el('div', 'rf-round', `${mode === 'daily' ? `DAILY #${dailyNumber()}` : 'ENDLESS'} · PROMPT ${round + 1} OF ${ROUNDS}`),
         el('h2', 'rf-prompt', current.prompt),
-        bar, secs, form,
+        bar, secs, form, tries,
       );
       form.onsubmit = (e) => {
         e.preventDefault();
-        if (!input.value.trim()) { input.focus(); return; }
-        answer(input.value);
+        const value = input.value.trim();
+        if (!value) { input.focus(); return; }
+        if (judge(current, value)) { answer(value, false, misses); return; }
+        // Not on the list: no penalty, just try something else while the clock runs.
+        if (!misses.some((m) => norm(m) === norm(value))) misses.push(value);
+        tries.replaceChildren(
+          el('span', 'rf-tries-label', 'Not on the map — try another:'),
+          ...misses.map((m) => el('s', 'rf-miss', m)),
+        );
+        input.value = '';
+        input.classList.remove('shake');
+        void input.offsetWidth; // restart the shake animation
+        input.classList.add('shake');
+        input.focus({ preventScroll: true });
+        beep(160, 0.12, { type: 'square', vol: 0.03, slide: -60 });
       };
       input.focus({ preventScroll: true });
 
@@ -257,11 +272,11 @@ export default {
         timeLeft = Math.max(0, SECONDS - (performance.now() - t0) / 1000);
         tick();
         if (timeLeft <= 5 && Math.abs(timeLeft - Math.round(timeLeft)) < 0.06) beep(900, 0.04, { type: 'sine', vol: 0.025 });
-        if (timeLeft <= 0) answer(input.value, true);
+        if (timeLeft <= 0) answer(judge(current, input.value) ? input.value : '', true, misses);
       }, 100);
     }
 
-    function answer(raw, timedOut = false) {
+    function answer(raw, timedOut = false, misses = []) {
       if (!current) return;
       clearTimer();
       const p = current;
@@ -292,7 +307,7 @@ export default {
         const yours = el('p', 'rf-yours');
         yours.textContent = hit && norm(hit.display) !== norm(raw) ? `You said “${raw.trim()}” (counted as ${hit.display})` : `You said “${raw.trim()}”`;
         res.append(yours);
-      } else if (timedOut) res.append(el('p', 'rf-yours', 'No answer in time.'));
+      } else if (timedOut) res.append(el('p', 'rf-yours', misses.length ? `Time ran out. You tried: ${misses.join(', ')}` : 'No answer in time.'));
 
       const reveal = el('div', 'rf-reveal');
       const gemName = p.gem.split('=')[0];

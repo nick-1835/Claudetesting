@@ -7,7 +7,7 @@ A small web app that hosts simple browser games. Plain HTML, CSS and JavaScript 
 | Game | Controls |
 | --- | --- |
 | 🗡️ Dungeon Delve (work in progress) | Joystick + A (attack) / B (jump / use) on touch; A/D move, J attack, K/Space jump/use, E use, Esc pause |
-| 💎 Rare Find (daily + endless) | Type the rarest valid answer to each of 7 prompts |
+| 💎 Rare Find (daily + endless, 48 prompts) | Type the rarest valid answer to each of 7 prompts; wrong guesses let you try again |
 | 🚀 Star Blaster (waves + a boss every 5th wave) | Drag anywhere to fly (fires automatically); arrows/WASD on keyboard |
 | 🏗️ Stacker | Tap / Space to drop the block |
 | ✨ Firefly Cave | Tap / Space to flutter |
